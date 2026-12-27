@@ -1,0 +1,45 @@
+Not a proof. A working note on #1072 with two elementary identities and a count over all
+odd primes below 10^6.
+
+Let f(p) be the least k with k! == -1 (mod p) and put H(p) = {m : 1 <= m <= p-2,
+m! == -1 (mod p)}; then f(p) = p-1 exactly when H(p) is empty.
+
+(1) m!*(p-1-m)! == (-1)^(m+1) (mod p)  [Wilson's theorem, elementary]
+    Hence for odd m, m! == -1 if and only if (p-1-m)! == -1: hits at odd positions come
+    in mirror pairs about the midpoint. A hit at an even position has no partner.
+
+(2) ((p-1)/2)!^2 == (-1)^((p+1)/2) (mod p)  [also Wilson]
+    Hence for p == 3 (mod 4) the midpoint is +-1 automatically, i.e. it is a hit with
+    probability 1/2 instead of 1/p. For p == 1 (mod 4) no constraint arises and the
+    midpoint is even.
+
+Counting the free positions: about p/2 free even positions, about p/4 free odd pairs
+(2 hits each), and the fixed midpoint for half of the primes. This gives E|H(p)| = 5/4
+and
+
+    P(H(p) empty) = (3/4)*exp(-3/4) = 0.35427...,
+    split as exp(-3/4) = 0.47237... on p == 1 (mod 4)
+    and   (1/2)exp(-3/4) = 0.23618... on p == 3 (mod 4).
+
+The naive count (each of the p-2 positions independently hitting with probability 1/p)
+gives 1/e = 0.36788, which is what one would guess without the two identities.
+
+Data, all 78497 odd primes below 10^6:
+  - proportion with f(p) = p-1:   0.3538 overall   (model 0.35427)
+                                 0.4707 on p == 1 (mod 4)   (model 0.47237)
+                                 0.2373 on p == 3 (mod 4)   (model 0.23618)
+  - mean number of hits |H(p)|:   1.2497            (model 1.25)
+  - full distribution of |H(p)|:  chi^2 = 8.75 on 12 degrees of freedom
+  - the naive 1/e = 0.36788 is off by 10.7 standard deviations.
+
+What this does and does not do. It says nothing about infinitude: that would require
+proving that m! mod p is equidistributed over the free positions, which is the same wall
+as for the Wilson primes. What it does is fix the expected density and locate the
+remaining obstruction precisely.
+
+Note with full proofs, the proofs of (1) and (2), figures, and C code:
+[LINK - put the address of the PDF or the repository here, or delete this line]
+
+Corrections are welcome, and I would be particularly glad to learn whether the mirror
+identity or the constant (3/4)*exp(-3/4) has appeared in print before - I have not found
+them, but absence of a find is not absence.

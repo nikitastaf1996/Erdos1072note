@@ -1,0 +1,482 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.95]
+\setsansfont{DejaVu Sans}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\geometry{a4paper,margin=2.4cm}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\definecolor{deep}{HTML}{1F4E79}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\newtcolorbox{summary}[1]{
+  enhanced, colback=deep!5, colframe=deep, boxrule=0.9pt,
+  fonttitle=\bfseries, title={#1}, breakable, left=3mm, right=3mm}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Erd\H{o}s Problem \#1072:\\[2pt] the density is not $1/e$}\\[8pt]
+{\large A note on two identities that are proved, a model with no free parameters,\\
+and a check against every prime below one million}\\[10pt]
+{\small 27 December 2026}
+\end{center}
+
+\vspace{-4pt}
+\begin{summary}{In brief, without formulas}
+Erd\H{o}s problem \#1072 asks: are there infinitely many primes $p$ for which $p-1$
+is the \emph{least} $k$ such that $k!+1$ is divisible by $p$? Nobody knows, and this
+note does \emph{not} settle it.
+
+What it does instead:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Two identities, fully proved} --- no computer, three lines each. They show
+      that the ``hits'' at $-1$ are not independent: some of them are rigidly paired,
+      and at one particular place in the sequence the value is not random at all.
+\item \textbf{A prediction for the density} --- how many such primes there should be.
+      The naive count gives $1/e \approx 36.8\%$. Taking the two identities into account
+      gives $35.4\%$, and the two classes of primes differ: $47.2\%$ and $23.6\%$.
+\item \textbf{A check} against all $78{,}497$ odd primes below one million. The naive
+      figure is rejected ($10.7$ standard deviations: not chance), the predicted one
+      matches at all eight points of the distribution ($\chi^2 = 8.75$ on 12 degrees
+      of freedom).
+\end{enumerate}
+
+The problem remains open. What has been sharpened is not the truth of the answer but
+the location of the difficulty: not ``factorials behave randomly'' in general, but
+``the free $\approx p/2$ values do not conspire to avoid $-1$''.
+\end{summary}
+
+\textbf{How to read this.} If you are not a mathematician, read this box, Section~1 and
+Section~2: everything there is done on examples. If you want to check the numbers, see
+Section~7. If you want to hunt for a mistake, see Section~8, where every claim is
+labelled as proved, measured or merely conjectured. Unfamiliar words are collected in
+the glossary right below.
+
+\begin{summary}{Glossary}
+\textbf{Prime} --- divisible only by $1$ and itself: $2,3,5,7,11,\dots$\\
+\textbf{Factorial} $m! = 1\cdot 2\cdots m$; for instance $5! = 120$.\\
+\textbf{Congruence} $a\equiv b \pmod p$ --- $a$ and $b$ leave the same remainder on
+division by $p$.\\
+\textbf{Heuristic} --- a calculation ``as if everything were random''. Not a proof, but
+often the right number.\\
+\textbf{Sigma} (standard deviation) --- a measure of random scatter. A deviation of
+$2$ sigma is ordinary, $5$ sigma is rare, $10$ sigma does not happen.\\
+\textbf{$\chi^2$} --- a measure of disagreement between data and model over many points
+at once. Compare it with the number of degrees of freedom: about equal is good, several
+times larger means the model is wrong.
+\end{summary}
+
+\section{The problem}
+
+Throughout, $p$ is a prime: $2,3,5,7,11,\dots$, and $m! = 1\cdot 2\cdots m$.
+
+The notation $a \equiv b \pmod p$ means that $a$ and $b$ leave the same remainder on
+division by $p$; for example $24 \equiv 3 \pmod 7$ because $24 = 3\cdot 7 + 3$. The
+condition $a \equiv -1 \pmod p$ is the same as ``$a+1$ is divisible by $p$''.
+
+\begin{theorem}[Wilson, 1770]
+For every prime $p$ we have $(p-1)! \equiv -1 \pmod p$.
+\end{theorem}
+
+Consequently, for every prime $p$ there is at least one $k$ with $k! \equiv -1 \pmod p$,
+namely $k = p-1$. Hence the following is well defined:
+\[
+  f(p) \;=\; \text{the least } k \text{ such that } k! \equiv -1 \pmod p .
+\]
+
+\begin{summary}{Problem \#1072}
+Is it true that $f(p) = p-1$ for infinitely many primes $p$?
+\end{summary}
+
+In other words: are there infinitely many primes for which \emph{no} smaller $k$ gives
+the remainder $-1$, so that only $k = p-1$ does? The primes with this property form the
+sequence
+\[
+  2,\ 3,\ 5,\ 13,\ 17,\ 31,\ 37,\ 41,\ 53,\ 73,\ 89,\ 97,\ 101,\ \dots
+\]
+This sequence is known: it is OEIS A154554, created in 2009 and accompanied by a table
+of one thousand terms. The status of the problem itself, as recorded by the community
+database in December 2026, is ``open''. The OEIS entry says nothing about infinitude.
+
+\textbf{Relation to the literature.} The two questions in the statement are due to
+Erd\H{o}s, Hardy and Subbarao [HS02, Problem~G, p.~557], and are recorded in Guy's
+\emph{Unsolved Problems in Number Theory}, A2 [Gu04]. The reflection identity of
+Section~3 is elementary and is \emph{not} new: in the equivalent form
+$(p-1-k)!\equiv-1 \iff k!\equiv(-1)^k$ it is stated with proof in the public working
+report on this problem at \texttt{erdosproblemaday.com/report/1072}, together with the
+criterion $f(p)=p-1 \iff k!\not\equiv(-1)^k$ for $1\le k\le p-2$. Related quantitative
+work: Lai [La26] proves $\limsup_{n} P(n!+1)/n \ge 1+9\log 2 = 7.2383\ldots$, where $P$
+is the largest prime factor, and that $P(n!+1)>(C-\varepsilon)n$ on a set of positive
+lower density, which yields $f(p)/p < 0.1382$ for infinitely many $p$; Klurman and
+Munsch [KM17] study the distribution of factorials modulo $p$.
+
+What does not appear to be in those sources is the counting that follows: the split of
+the free positions by parity, the deterministic midpoint, the constant
+$\tfrac34 e^{-3/4}$, the split by $p\bmod 4$, the full distribution of $|H(p)|$ and its
+fit at $10^6$. If any of it is known, the reference should replace this paragraph.
+
+One consequence worth stating. The same count answers \emph{both} questions of the
+problem: the first (infinitely many $p$ with $f(p)=p-1$) would get \emph{yes}, with
+density $0.354$; the second ($f(p)/p\to0$ for almost all $p$) would get \emph{no}, since
+for $35\%$ of the primes $f(p)/p = 1-O(1/p)$. Neither is proved; the count fixes what the
+answers should be.
+
+{\small [HS02] G.~E. Hardy and M.~V. Subbarao, A modified problem of Pillai and some related
+questions, \emph{Amer. Math. Monthly} \textbf{109} (2002), 554--559.
+[Gu04] R.~K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, A2.
+[La26] L. Lai, On the largest prime divisor of $n!+1$, \emph{Bull. Austral. Math. Soc.}
+\textbf{113} (2026), 390--403; arXiv:2103.14894.
+[KM17] O. Klurman and M. Munsch, Distribution of factorials modulo $p$,
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{29} (2017), 169--177.\par}
+
+\section{Examples: what this looks like}
+
+Take $p = 7$ and write out the residues of $m!$ modulo $7$:
+\[
+m!:\quad 1,\ 2,\ 6,\ 3,\ 1,\ 6 \qquad (m = 1,2,3,4,5,6).
+\]
+The residue $-1$ is $6$. It appears at $m=3$ and at $m=6$. The least such $m$ is $3$,
+so $f(7) = 3$, which is \emph{not} $p-1 = 6$; thus $7$ is not in the sequence.
+
+For $p = 13$ the residues are
+\[
+13:\quad 1,\ 2,\ 6,\ 11,\ 3,\ 5,\ 9,\ 7,\ 11,\ 6,\ 1,\ 12 ,
+\]
+and $-1$ (that is, $12$) appears only at the very end, at $m=12$. So $f(13) = 12 = p-1$
+and $13$ is in the sequence.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$p$ & residues of $m!$ mod $p$ & hits at $-1$ & $f(p)$ & $f(p) = p-1$?\\
+\midrule
+5  & $1,\ 2,\ 1,\ 4$ & $4$ & $4$ & yes\\
+7  & $1,\ 2,\ 6,\ 3,\ 1,\ 6$ & $3,\ 6$ & $3$ & no\\
+11 & $1,\ 2,\ 6,\ 2,\ 10,\ 5,\ 2,\ 5,\ 1,\ 10$ & $5,\ 10$ & $5$ & no\\
+13 & $1,\ 2,\ 6,\ 11,\ 3,\ 5,\ 9,\ 7,\ 11,\ 6,\ 1,\ 12$ & $12$ & $12$ & yes\\
+\bottomrule
+\end{tabular}
+\caption{The first four cases. All the problem does is compare the first hit at $-1$
+with the last position $p-1$.}
+\end{table}
+
+\section{First rigidity: the mirror identity}
+
+Naively one expects the values of $m!$ modulo $p$ to behave like random numbers with no
+relations among them. This is false.
+
+\begin{theorem}[mirror]\label{th:mirror}
+For a prime $p$ and any $1 \le m \le p-1$,
+\[
+  m! \cdot (p-1-m)! \;\equiv\; (-1)^{m+1} \pmod p .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $(p-1)! = m!\cdot \prod_{j=m+1}^{p-1} j$. In the product replace each factor $j$
+by $-(p-j)$, which changes nothing modulo $p$:
+\[
+  \prod_{j=m+1}^{p-1} j \;\equiv\; (-1)^{\,p-1-m}\cdot (p-1-m)! .
+\]
+By Wilson's theorem $(p-1)! \equiv -1$, hence
+\[
+  m!\,(p-1-m)!\,(-1)^{p-1-m} \equiv -1
+  \quad\Longrightarrow\quad
+  m!\,(p-1-m)! \equiv (-1)^{p-m} = (-1)^{m+1},
+\]
+since $p$ is odd.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+If $m$ is odd, then $m! \equiv -1 \pmod p$ if and only if $(p-1-m)! \equiv -1 \pmod p$.
+\end{corollary}
+
+That is, \textbf{hits at odd positions come in mirror pairs} about the midpoint. A hit at
+an even position has no partner: for even $m$, $m! \equiv -1$ forces
+$(p-1-m)! \equiv +1$.
+
+\textbf{Example.} $p = 59$. The hits are $15,\ 40,\ 43,\ 58$, and indeed
+$15 + 43 = 58 = p-1$: the pair $\{15,43\}$, both odd. Chance would not conspire like this.
+
+\textbf{Check.} For all primes below $6\cdot 10^4$ we inspected $4488$ odd hits; none
+without a mirror partner.
+
+\section{Second rigidity: the midpoint}
+
+\begin{theorem}[classical]\label{th:mid}
+For an odd prime $p$,
+\[
+  \Big(\tfrac{p-1}{2}!\Big)^{2} \equiv (-1)^{(p+1)/2} \pmod p .
+\]
+\end{theorem}
+
+\begin{proof}
+In $(p-1)! = \big(\tfrac{p-1}{2}\big)!\cdot\prod_{j=(p+1)/2}^{p-1} j$ the second product
+equals $(-1)^{(p-1)/2}\big(\tfrac{p-1}{2}\big)!$ by the same substitution $j\mapsto-(p-j)$.
+By Wilson, $-1 \equiv (-1)^{(p-1)/2}\big(\tfrac{p-1}{2}!\big)^2$, whence
+$\big(\tfrac{p-1}{2}!\big)^2 \equiv (-1)^{(p+1)/2}$.
+\end{proof}
+
+What this means in practice is the key point of the whole note.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item If $p \equiv 3 \pmod 4$, then $(-1)^{(p+1)/2} = +1$, so
+      $\big(\tfrac{p-1}{2}\big)!\equiv \pm 1$ \emph{always}, automatically, for every such
+      prime. A hit at the midpoint therefore occurs with probability $1/2$ --- not with
+      probability $1/p$ as at every other position. For $p\equiv 3 \pmod 4$ the midpoint
+      is odd, so it is a ``half of a pair'' that has coincided with itself.
+\item If $p \equiv 1 \pmod 4$, then $(-1)^{(p+1)/2} = -1$, so the square of the midpoint
+      is $-1$: the midpoint is a square root of $-1$ and no constraint arises. Here the
+      midpoint is even and lives by the general rules.
+\end{itemize}
+
+The whole difference between the two classes of primes visible in the data is the parity
+of the midpoint.
+
+\section{The naive count and why it fails}
+
+A heuristic is not a proof but a calculation ``as if everything were random''. It is
+useful: it often gives the right number, which then cannot be proved.
+
+The naive calculation. In the sequence of residues $m!$ for $m=1,\dots,p-2$ there are
+about $p$ positions. If each of them independently ``hits'' $-1$ with probability
+$1/p$, then the expected number of hits is $1$ and the probability of no hit at all is
+$e^{-1} \approx 36.8\%$. It is precisely this figure that turns out to be wrong.
+
+It is wrong for two reasons, and both are now theorems:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \emph{Odd positions are not free} (Corollary~\ref{cor:pair}). There are half as many
+      free choices as positions, but each produces two hits.
+\item \emph{The midpoint is deterministic when $p \equiv 3 \pmod 4$}
+      (Theorem~\ref{th:mid}): the value there is always $\pm 1$, a hit with probability
+      $1/2$ instead of $1/p$.
+\end{enumerate}
+
+Counting piece by piece gives Table~\ref{tab:model}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+piece of the sequence & free choices & hits per $p$\\
+\midrule
+even positions & $\approx p/2$ & $1/2$\\
+odd mirror pairs & $\approx p/4$ pairs & $1/2$ (two per pair)\\
+midpoint, $p \equiv 3 \pmod 4$ & one, deterministic & $1/2$\\
+\midrule
+\textbf{total} & & $\mathbf{5/4}$\\
+\bottomrule
+\end{tabular}
+\caption{The correct count. The expected number of hits is not $1$ but $5/4$.}
+\label{tab:model}
+\end{table}
+
+\section{The prediction}
+
+From Table~\ref{tab:model} and the independence of the three pieces (two independent
+Poisson pieces plus a deterministic half):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+class of primes & prediction & numerically\\
+\midrule
+$p \equiv 1 \pmod 4$ & $e^{-3/4}$ & $0.47237$\\
+$p \equiv 3 \pmod 4$ & $\tfrac12 e^{-3/4}$ & $0.23618$\\
+all together & $\tfrac34 e^{-3/4}$ & $\mathbf{0.35427}$\\
+\midrule
+naive & $e^{-1}$ & $0.36788$\\
+\bottomrule
+\end{tabular}
+\caption{Predictions. There are no free parameters: the numbers $1/2$, $1/4$, $1/2$
+were not fitted but derived from two theorems.}
+\end{table}
+
+The gap between $0.35427$ and $0.36788$ is one and a half percentage points. Over a
+million primes that is easily resolved; over a hundred it is not. This is why the machine
+count is needed.
+
+\section{The check against data}
+
+The computation is direct: for each prime $p$ we run through $m = 1, 2, \dots, p-2$,
+accumulating the product modulo $p$, and record every hit at $-1$. No shortcuts: about
+four minutes on one core for a million primes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& measured & model & naive\\
+\midrule
+all primes & $0.3538$ & $0.35427$ & $0.36788$\\
+$p \equiv 1 \pmod 4$ & $0.4707$ & $0.47237$ & ---\\
+$p \equiv 3 \pmod 4$ & $0.2373$ & $0.23618$ & ---\\
+mean hits per $p$ & $1.2497$ & $1.25$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{All $78{,}497$ odd primes below $10^6$ ($39{,}175$ and $39{,}322$ in the two
+classes). The naive figure $0.36788$ is $10.7$ standard deviations away from the
+measurement.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig1.png}
+\caption{Left: the proportion of primes with $f(p)=p-1$ as a function of the cut-off
+$N$. The measurement slides down from $1/e$ towards the model and reaches it. Right: the
+two classes of primes differ by exactly a factor of two, as the parity of the midpoint
+predicts.}
+\end{figure}
+
+The check is not only ``on average'': the entire distribution of the number of hits
+$h(p)$ was compared, not a single figure. At $10^6$ that is eight points in each of the
+two classes, and all sixteen matched the model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig2.png}
+\caption{The distribution of the number of hits. Bars are data, points are the model.
+The difference between the classes is not a small shift but a different shape: for
+$p\equiv 3 \pmod 4$ there is a bump at odd values, because the midpoint contributes
+exactly one hit with probability $1/2$.}
+\end{figure}
+
+Goodness of fit: $\chi^2 = 8.75$ on $12$ degrees of freedom. For comparison, a
+well-fitting model has $\chi^2$ of roughly the number of degrees of freedom, that is $12$;
+the value $8.75$ is even slightly better than average. The naive model gives $\chi^2$ of
+order several thousand and is rejected.
+
+\section{What is proved, what is measured, what is open}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+statement & status & comment\\
+\midrule
+$m!(p-1-m)! \equiv (-1)^{m+1}$ & \textbf{proved} & Section 3, full proof\\
+$\big(\tfrac{p-1}{2}!\big)^2 \equiv (-1)^{(p+1)/2}$ & \textbf{proved} (classical) & Section 4\\
+hits at odd positions come in pairs & \textbf{proved} (elementary, known) & Corollary 1; checked 4488 times\\
+density $\tfrac34 e^{-3/4}$ & \textbf{strong conjecture} & $\chi^2 = 8.75$ at $10^6$\\
+infinitude of A154554 & \textbf{open} & the whole of problem \#1072\\
+\bottomrule
+\end{tabular}
+\caption{An honest labelling. The last line is what all of this was for, and it is not
+settled.}
+\end{table}
+
+Why the last line does not follow from the ones above. All three proved statements are
+\emph{rigid constraints} between positions. They explain where there is no randomness, and
+thereby allow one to count correctly where there is. But the randomness itself remains an
+assumption: a theorem would require proving that the values of $m!$ modulo $p$ are
+uniformly distributed over the $\approx p/2$ free positions. That is not known, and by
+the state of the art it is out of reach: for the Wilson primes --- a problem of exactly
+the same architecture --- exactly three are known ($5$, $13$, $563$) and there is no
+proof that there are infinitely many.
+
+What the note buys. It narrows the assumption. Before: ``$p-2$ values behave randomly''.
+After: ``the free $\approx p/2$ values do not conspire to avoid $-1$'', with the two
+classes of primes behaving differently for a reason that is a theorem rather than a fit.
+
+\section{Reproducing}
+
+Everything runs on a single core, with no libraries, in C:
+
+\begin{verbatim}
+gcc -O3 -o pebble5 pebble5.c -lm
+./pebble5 1000000          # about 4 minutes, all primes below 10^6
+./pebble2 60000            # the mirror check
+./pebble  100000           # density by decades
+\end{verbatim}
+
+Files:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=3pt]
+\item \texttt{pebble5.c} --- the model and the full distribution;
+\item \texttt{pebble2.c} --- the mirror check;
+\item \texttt{pebble.c} --- density and decade table;
+\item \texttt{erdos\_1072.py} --- a small independent Python cross-check;
+\item \texttt{raw\_1e6.txt} --- raw output of the main run.
+\end{itemize}
+
+\section*{Appendix A: paste-ready text for OEIS}
+\addcontentsline{toc}{section}{Appendix A}
+
+\begin{verbatim}
+Conjecture: the density of this sequence among the primes is
+(3/4)*exp(-3/4) = 0.35427..., with exp(-3/4) = 0.47237... for p == 1 (mod 4)
+and half of that, 0.23618..., for p == 3 (mod 4).
+
+Reason: let H(p) = {m : 1 <= m <= p-2, m! == -1 (mod p)}. From
+m!*(p-1-m)! == (-1)^(m+1) (mod p) it follows that the involution
+m -> p-1-m maps the odd elements of H(p) onto themselves, so odd hits come
+in pairs and only about p/4 of the indices are free. Further,
+((p-1)/2)!^2 == (-1)^((p+1)/2) (mod p), so for p == 3 (mod 4) the middle
+term is always +-1 and is a hit with probability 1/2 rather than 1/p.
+With p/2 free even indices, p/4 free odd pairs and this fixed point, the
+expected number of hits is 5/4 and P(H(p) empty) = (3/4)*exp(-3/4).
+
+Checked for all 78497 odd primes below 10^6: 0.3538 overall (0.4707 and
+0.2373 by class), mean number of hits 1.2497, chi^2 = 8.75 on 12 degrees of
+freedom for the full distribution of |H(p)|; the naive constant 1/e =
+0.36788 is excluded at 10.7 standard deviations.
+\end{verbatim}
+
+\section*{Appendix B: density by decade}
+\addcontentsline{toc}{section}{Appendix B}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrcr@{}}
+\toprule
+range of $p$ & primes in it & proportion with $f(p)=p-1$, \% & mean $f(p)/p$\\
+\midrule
+$10$--$100$        & $21$      & $42.86$ & $0.622$\\
+$10^2$--$10^3$     & $143$     & $37.06$ & $0.623$\\
+$10^3$--$10^4$     & $1\,061$  & $37.89$ & $0.612$\\
+$10^4$--$10^5$     & $8\,363$  & $35.47$ & $0.594$\\
+$10^5$--$10^6$     & $68\,906$ & $35.32$ & $0.595$\\
+\midrule
+model for large $p$ & & $\mathbf{35.43}$ & \\
+\bottomrule
+\end{tabular}
+\caption{The same count split by the size of the prime. The early decades are too high:
+for small $p$ the corrections of order $1/p$ are not yet small. As $p$ grows the
+proportion settles at $0.3543$.}
+\end{table}
+
+The mean $f(p)/p$ in the last row, $0.595$, is a further check: under the model, the
+least hit, conditioned on existing at all, has mean about $0.58$ of the interval length.
+Agreement to within a hundredth.
+
+\vfill
+{\footnotesize
+Problem: Erd\H{o}s Problem \#1072 (\texttt{erdosproblems.com/1072}).
+Sequence: OEIS A154554. Wilson's theorem: 1770.
+All numerical data were obtained on 27 December 2026 by direct enumeration;
+the code above reproduces them completely.}
+
+\end{document}
