@@ -1,0 +1,18 @@
+For the pink "Discussion of this draft" box when submitting the edit to A154554.
+
+---
+
+Conjecture only, no proof of anything: the density of this sequence among the primes is
+(3/4)*exp(-3/4) = 0.35427..., split as exp(-3/4) on p == 1 (mod 4) and half of that on
+p == 3 (mod 4). The counting behind it uses two elementary identities about m! mod p
+(both stated in the comments) and no free parameters; it matches all 78497 odd primes
+below 10^6, including the full distribution of the number of hits (chi^2 = 7.23 on 12
+degrees of freedom, both classes pooled over 13 bins), while the naive constant 1/e = 0.36788 is excluded at about 8.2 standard
+deviations.
+
+I am aware the reflection identity m!*(p-1-m)! == (-1)^(m+1) (mod p) is elementary and not
+new (it is in the working report at erdosproblemaday.com/report/1072), and the comments say
+so explicitly. Note with proofs, figures and code: https://github.com/nikitastaf1996/erdos1071note
+
+Happy to shorten, split or drop anything you prefer; if a link is wanted, I
+can add an %H line once the note is hosted.

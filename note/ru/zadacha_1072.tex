@@ -62,9 +62,10 @@
       Наивный счёт даёт $1/e \approx 36{,}8\%$. С учётом двух тождеств выходит
       $35{,}4\%$, и для двух классов простых числа разные: $47{,}2\%$ и $23{,}6\%$.
 \item \textbf{Проверка} на всех $78\,497$ нечётных простых до миллиона.
-      Наивная цифра отбрасывается (отклонение $10{,}7$ сигма: случайно так не бывает),
-      предсказанная совпадает на всех восьми точках распределения
-      ($\chi^2 = 8{,}75$ при 12 степенях свободы).
+      Наивная цифра отбрасывается (отклонение $\approx 8{,}2$ сигма, биномиально),
+      предсказанная совпадает со всем распределением $|H(p)|$
+      ($\chi^2 = 7{,}23$ при 12 степенях свободы, оба класса объединены,
+      13 бинов: $|H(p)| = 0,\dots,11$ и $\ge 12$).
 \end{enumerate}
 
 Задача при этом остаётся открытой. Уточнено не \emph{истинность}, а \emph{место},
@@ -356,7 +357,8 @@ $p \equiv 3 \pmod 4$ & $0{,}2373$ & $0{,}23618$ & ---\\
 \bottomrule
 \end{tabular}
 \caption{Все $78\,497$ нечётных простых до $10^6$ ($39\,175$ и $39\,322$ по классам).
-Наивная цифра $0{,}36788$ отстоит от измерения на $10{,}7$ статистических ошибок.}
+Наивная цифра $0{,}36788$ отстоит от измерения на $\approx 8{,}2$ статистических
+ошибок (биномиальное приближение).}
 \end{table}
 
 \begin{figure}[H]
@@ -380,10 +382,14 @@ $h(p)$, а не одна цифра. Для $10^6$ это восемь точе�
 ровно одно попадание с вероятностью $1/2$.}
 \end{figure}
 
-Мера согласия: $\chi^2 = 8{,}75$ при $12$ степенях свободы. Для сравнения:
-у согласной модели ожидаемое значение $\chi^2$ примерно равно числу степеней
-свободы, то есть $12$; значение $8{,}75$~--- даже чуть лучше среднего.
-Наивная модель даёт $\chi^2$ порядка нескольких тысяч и отбрасывается.
+Мера согласия: $\chi^2 = 7{,}23$ при $12$ степенях свободы --- оба класса объединены,
+распределение собрано в 13 бинов ($|H(p)| = 0,\dots,11$ и $\ge 12$);
+конъектурный закон свободных параметров не имеет, отсюда $13 - 1 = 12$ степеней свободы.
+(Прежнее значение $8{,}75$ получено по восьми младшим бинам в каждом классе отдельно
+при тех же $12$ степенях свободы; цифра зависит от биннинга, и цитируется
+объединённая.) Для сравнения: у согласной модели ожидаемое значение $\chi^2$
+примерно равно числу степеней свободы, то есть $12$; $7{,}23$ --- в хорошем согласии.
+Наивная модель отбрасывается на уровне $\approx 8{,}2\sigma$.
 
 \section{Что здесь доказано, что измерено, что открыто}
 
@@ -397,7 +403,7 @@ $h(p)$, а не одна цифра. Для $10^6$ это восемь точе�
 $m!(p-1-m)! \equiv (-1)^{m+1}$ & \textbf{доказано} & раздел~3, доказательство полное\\
 $\big(\tfrac{p-1}{2}!\big)^2 \equiv (-1)^{(p+1)/2}$ & \textbf{доказано} (классика) & раздел~4\\
 попадания на нечётных местах парны & \textbf{доказано} & следствие 1; проверено $4488$ раз\\
-плотность $\tfrac34 e^{-3/4}$ & \textbf{сильная гипотеза} & $\chi^2 = 8{,}75$ на $10^6$\\
+плотность $\tfrac34 e^{-3/4}$ & \textbf{сильная гипотеза} & $\chi^2 = 7{,}23$ на $10^6$ (пул)\\
 бесконечность множества A154554 & \textbf{открыто} & вся задача \textnumero\,1072\\
 \bottomrule
 \end{tabular}
@@ -481,7 +487,7 @@ Conjecture: the density of this sequence among the primes is
 (3/4)*exp(-3/4) = 0.35427..., with exp(-3/4) = 0.47237... for p == 1 (mod 4)
 and half of that, 0.23618..., for p == 3 (mod 4).
 
-Reason: let H(p) = {m : 1 <= m <= p-2, m! == -1 (mod p)}. From
+Heuristic: let H(p) = {m : 1 <= m <= p-2, m! == -1 (mod p)}. From
 m!*(p-1-m)! == (-1)^(m+1) (mod p) it follows that the involution
 m -> p-1-m maps the odd elements of H(p) onto themselves, so odd hits come
 in pairs and only about p/4 of the indices are free. Further,
@@ -489,11 +495,16 @@ in pairs and only about p/4 of the indices are free. Further,
 term is always +-1 and is a hit with probability 1/2 rather than 1/p.
 With p/2 free even indices, p/4 free odd pairs and this fixed point, the
 expected number of hits is 5/4 and P(H(p) empty) = (3/4)*exp(-3/4).
+This is an independence-style assumption about the free values, not a proof.
 
 Checked for all 78497 odd primes below 10^6: 0.3538 overall (0.4707 and
-0.2373 by class), mean number of hits 1.2497, chi^2 = 8.75 on 12 degrees of
-freedom for the full distribution of |H(p)|; the naive constant 1/e =
-0.36788 is excluded at 10.7 standard deviations.
+0.2373 by class), mean number of hits 1.2497. Chi^2 for the full
+distribution of |H(p)| is 7.23 on 12 degrees of freedom, with both
+mod-4 classes pooled over 13 bins (|H(p)| = 0..11 and >= 12; the
+conjectural law is parameter-free). (An earlier per-class binning over the
+eight smallest bins gives 8.75 on the same 12 df; the pooled value is the
+one to quote.) The naive constant 1/e = 0.36788 is excluded at about 8.2
+standard deviations (binomial: z = (1/e - 0.35377)/sqrt((1/e)(1-1/e)/78497)).
 \end{verbatim}
 
 \section*{Приложение Б: плотность по декадам}

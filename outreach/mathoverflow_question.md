@@ -44,8 +44,8 @@ $$ \Pr[f(p)=p-1] = \begin{cases} e^{-3/4} = 0.47237\ldots, & p \equiv 1 \pmod 4,
 whereas the naive count (each of the $p-2$ positions independently hitting with
 probability $1/p$) gives $1/e = 0.36788\ldots$ A check over all $78\,497$ odd primes below
 $10^6$ gives $0.3538$ overall and $0.4707$, $0.2373$ on the two classes, mean $|H(p)| =
-1.2497$, and a fit of the full distribution of $|H(p)|$ with $\chi^2 = 8.75$ on 12 degrees
-of freedom; $1/e$ is excluded at $10.7$ standard deviations.
+1.2497$, and a fit of the full distribution of $|H(p)|$ with $\chi^2 = 7.23$ on 12 degrees
+of freedom (both classes pooled over 13 bins); $1/e$ is excluded at $\approx 8.2$ standard deviations.
 
 **My question:** is this density, or the split by $p \bmod 4$, in the literature? I have
 not found it in OEIS A154554 (which records no asymptotics), in Hardy–Subbarao, in Guy's
@@ -53,7 +53,7 @@ A2, in Lai's paper on $P(n!+1)$ (*Bull. Austral. Math. Soc.* 113 (2026), 390–4
 Klurman–Munsch (*Distribution of factorials modulo p*, JTNB 29 (2017), 169–177), or in the
 working report cited above. Pointers to any source stating the constant
 $\tfrac34 e^{-3/4}$ — or explaining why it is wrong — would be very welcome. The note with
-the proofs, the figures and the C code is at [ССЫЛКА НА GITHUB].
+the proofs, the figures and the C code is at https://github.com/nikitastaf1996/erdos1071note.
 
 <sub>Everything above is a heuristic supported by a computation; the problem itself stays
 open, and I am not claiming otherwise.</sub>

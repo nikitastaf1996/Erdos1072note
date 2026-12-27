@@ -1,0 +1,45 @@
+OEIS registration — texts for the "About you" / "Reason for request" field.
+All ASCII, nothing to adapt except your name and the repository link.
+
+
+=== VARIANT A: short (3 sentences, use this if the box is small) ===
+
+Independent researcher, no academic affiliation. I would like to add one short conjectural
+comment to A154554 (about the density of that sequence); the reason and a check over all
+odd primes below 10^6 are stated inside the comment itself, and a note with the proofs and
+the code is at [LINK]. If the comment is not appropriate for the entry, please say so and I
+will not submit anything else.
+
+
+=== VARIANT B: longer (use if there is room) ===
+
+I am an independent researcher with no academic affiliation, working on the problem behind
+A154554 (Erdos problem 1072: the least k with k! == -1 mod p). I registered because I would
+like to propose one comment for that entry: a conjectural density for the sequence, with the
+counting argument and the numerical verification given inside the comment, so that the entry
+records an asymptotic claim it currently does not have. A note with the two elementary
+identities, the figures and the C code is at [LINK].
+
+I have no other edits planned, and I am not proposing new sequences. My account is only for
+this. If the comment needs to be shortened, reworded or dropped, I will follow whatever the
+editors decide.
+
+
+=== Username and name ===
+
+Use your real first and last name, because the account name becomes your signature in every
+entry you touch:
+
+  Username:  Ivan_Petrov          (or IvanPetrov)
+  Real name: Ivan Petrov          (same spelling you want in the signature)
+
+The signature will then appear as " - _Ivan Petrov_, Dec 27 2026".
+
+
+=== Two rules ===
+
+- Do not write "I am nobody" or anything self-deprecating. Editors read these in bulk and
+  are looking for one thing: whether the contribution is sane and whether the person will be
+  reasonable. Lack of affiliation is completely normal there and is not a defect.
+- Do not invent credentials, institutions or degrees. One invented word costs more than the
+  whole comment.
