@@ -11,12 +11,12 @@ Comment 1:
 
 Conjecture: among the primes, this sequence has density (3/4)*exp(-3/4) = 0.35427..., with
 density exp(-3/4) = 0.47237... on the primes p == 1 (mod 4) and density exp(-3/4)/2 =
-0.23618... on the primes p == 3 (mod 4). The reason and the numerical verification are
+0.23618... on the primes p == 3 (mod 4). The heuristic behind the conjecture and the numerical verification are
 given in the following comment.
 
 Comment 2:
 
-Reason: let H(p) = {m : 1 <= m <= p-2 and m! == -1 (mod p)}. Since m!*(p-1-m)! ==
+Heuristic: let H(p) = {m : 1 <= m <= p-2 and m! == -1 (mod p)}. Since m!*(p-1-m)! ==
 (-1)^(m+1) (mod p) (an elementary reflection identity, not new), the odd elements of H(p)
 are mapped to one another by m -> p-1-m, so odd hits occur in mirror pairs and only about
 p/4 positions are free. Since ((p-1)/2)!^2 == (-1)^((p+1)/2) (mod p), for p == 3 (mod 4)
@@ -24,9 +24,12 @@ the middle position is always +-1, hence a hit with probability 1/2 rather than 
 about p/2 free even positions, about p/4 free odd pairs and this one fixed point, the
 expected number of hits is 5/4 and the probability that H(p) is empty is (3/4)*exp(-3/4).
 Checked for all 78497 odd primes below 10^6: 0.3538 (0.4707 and 0.2373 on the two
-classes), mean number of hits 1.2497, and chi^2 = 8.75 on 12 degrees of freedom for the
-full distribution of |H(p)|; the naive value 1/e = 0.36788 is excluded at 10.7 standard
-deviations.
+classes), mean number of hits 1.2497, and chi^2 = 7.23 on 12 degrees of freedom for the
+full distribution of |H(p)| (both classes pooled over 13 bins: |H(p)| = 0..11 and
+>= 12; an earlier per-class binning gives 8.75 on the same 12 df); the naive value
+1/e = 0.36788 is excluded at about 8.2 standard deviations (binomial).
+
+Note with the proofs, figures and code: https://github.com/nikitastaf1996/erdos1071note
 
 Both are explicitly conjectural; the proofs of the two identities, the computation and the
 figures are in the note attached / linked below. If the comments are acceptable I would be

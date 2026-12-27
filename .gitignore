@@ -1,0 +1,14 @@
+# Build artifacts and local downloads (not part of the note sources)
+google_drive/
+*.pdf
+a.out
+pebble
+pebble2
+pebble5
+pebble5_pooled
+*.o
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.xdv

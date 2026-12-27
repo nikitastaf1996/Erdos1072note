@@ -1,28 +1,34 @@
 Conjecture: among the primes, this sequence has density (3/4)*exp(-3/4) = 0.35427...,
 with density exp(-3/4) = 0.47237... on the primes p == 1 (mod 4) and density
-exp(-3/4)/2 = 0.23618... on the primes p == 3 (mod 4). The reason and the numerical
+exp(-3/4)/2 = 0.23618... on the primes p == 3 (mod 4). The heuristic behind the conjecture and the numerical
 verification are given in the following comment.
 
-Reason: let H(p) = {m : 1 <= m <= p-2 and m! == -1 (mod p)}. Since
+Heuristic: let H(p) = {m : 1 <= m <= p-2 and m! == -1 (mod p)}. Since
 m!*(p-1-m)! == (-1)^(m+1) (mod p), the odd elements of H(p) are mapped to one another by
 m -> p-1-m, so odd hits occur in mirror pairs and only about p/4 positions are free.
 Since ((p-1)/2)!^2 == (-1)^((p+1)/2) (mod p), for p == 3 (mod 4) the middle position is
 always +-1, hence a hit with probability 1/2 rather than 1/p. With about p/2 free even
 positions, about p/4 free odd pairs and this one fixed point, the expected number of hits
-is 5/4 and the probability that H(p) is empty is (3/4)*exp(-3/4). Checked for all 78497
+is 5/4 and the probability that H(p) is empty is (3/4)*exp(-3/4). This is an independence-style assumption about the free values, not a proof. Checked for all 78497
 odd primes below 10^6: 0.3538 (0.4707 and 0.2373 on the two classes), mean number of hits
-1.2497, and chi^2 = 8.75 on 12 degrees of freedom for the full distribution of |H(p)|;
-the naive value 1/e = 0.36788 is excluded at 10.7 standard deviations.
+1.2497. Chi^2 for the full distribution of |H(p)| is 7.23 on 12 degrees of freedom,
+with both mod-4 classes pooled over 13 bins (|H(p)| = 0..11 and >= 12; the conjectural
+law is parameter-free; an earlier per-class binning gives 8.75 on the same 12 df).
+The naive value 1/e = 0.36788 is excluded at about 8.2 standard deviations (binomial).
 
 
 --- OPTIONAL: short version, if an editor asks to trim it ---
 
 Conjecture: density (3/4)*exp(-3/4) = 0.35427..., namely exp(-3/4) on p == 1 (mod 4) and
-half that on p == 3 (mod 4); the reason is that m!*(p-1-m)! == (-1)^(m+1) pairs the odd
+half that on p == 3 (mod 4); the heuristic is that m!*(p-1-m)! == (-1)^(m+1) pairs the odd
 hits and ((p-1)/2)!^2 == (-1)^((p+1)/2) fixes the midpoint for p == 3 (mod 4). Verified
-for all odd primes below 10^6 (0.3538; chi^2 = 8.75 on 12 df).
+for all odd primes below 10^6 (0.3538; chi^2 = 7.23 on 12 df, pooled).
 
 
 --- OPTIONAL: single sentence, if it has to be one line ---
 
 Conjecture: density (3/4)*exp(-3/4) = 0.35427..., verified for all odd primes < 10^6.
+
+
+--- NOTE (27.12.2026, редактор Stefano Spezia): в новых комментариях OEIS
+требуется блок «From _Nikita Stafeev_, date: (Start) … (End)». См. ERRATA.md. ---

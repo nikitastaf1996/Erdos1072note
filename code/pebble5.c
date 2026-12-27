@@ -31,7 +31,7 @@ int main(int argc,char**argv){
   printf("  p=1 mod4 %.4f   модель     e^{-3/4} = %.5f\n", (double)z1/c1, exp(-0.75));
   printf("  p=3 mod4 %.4f   модель (1/2)e^{-3/4} = %.5f\n", (double)z3/c3, 0.5*exp(-0.75));
   printf("  наивная эвристика 1/e = %.5f  -> отклонение %.1f сигма от данных\n",
-    exp(-1.0), (exp(-1.0)-(double)(z1+z3)/C)/sqrt(exp(-1)*exp(-1.0)/C));
+    exp(-1.0), (exp(-1.0)-(double)(z1+z3)/C)/sqrt(exp(-1.0)*(1.0-exp(-1.0))/C));
   printf("\nсреднее попаданий: %.4f (модель 1.25)\n", (double)hsum/C);
   printf("\nполное распределение h:\n h    p=1mod4 набл%% / модел%%     p=3mod4 набл%% / модел%%\n");
   double chi=0; int df=0;
@@ -50,6 +50,9 @@ int main(int argc,char**argv){
       if(E3>10){ chi+=(o3[h]-E3)*(o3[h]-E3)/E3; df++; }
     }
   }
+  /* биннинг: 8 младших бинов в каждом классе отдельно, E>10, df = бинов-2.
+     Объединённая оценка редактора OEIS (pooled, 13 бинов 0..11, >=12): 7.23 @ 12df.
+     См. ERRATA_27.12.md. */
   printf("\nхи-квадрат %.2f, степеней свободы %d\n", chi, df-2);
   return 0;
 }

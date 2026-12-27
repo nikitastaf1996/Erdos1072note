@@ -29,8 +29,8 @@ Data, all 78497 odd primes below 10^6:
                                  0.4707 on p == 1 (mod 4)   (model 0.47237)
                                  0.2373 on p == 3 (mod 4)   (model 0.23618)
   - mean number of hits |H(p)|:   1.2497            (model 1.25)
-  - full distribution of |H(p)|:  chi^2 = 8.75 on 12 degrees of freedom
-  - the naive 1/e = 0.36788 is off by 10.7 standard deviations.
+  - full distribution of |H(p)|:  chi^2 = 7.23 on 12 degrees of freedom (both classes pooled over 13 bins: |H(p)| = 0..11 and >= 12; an earlier per-class binning gives 8.75 on the same 12 df)
+  - the naive 1/e = 0.36788 is off by about 8.2 standard deviations (binomial).
 
 What this does and does not do. It says nothing about infinitude: that would require
 proving that m! mod p is equidistributed over the free positions, which is the same wall
